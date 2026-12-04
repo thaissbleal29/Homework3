@@ -63,7 +63,9 @@ resultados = pd.DataFrame({
 print("\nPrimeiras predições:")
 print(resultados.head(10))
 
-resultados.to_csv("probabilidades_lda.csv", index=False)              #Matriz de confusão cm = confusion_matrix(yts, y_pred)
+resultados.to_csv("probabilidades_lda.csv", index=False) 
+             #Matriz de confusão cm = confusion_matrix(yts, y_pred)
+cm = confusion_matrix(yts, y_pred)
 
 sns.heatmap(
     cm,

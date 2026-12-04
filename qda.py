@@ -1,5 +1,7 @@
 import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 from pathlib import Path
 
@@ -132,3 +134,20 @@ print(f"Overall Accuracy: {accuracy:.4f}")
 print(f"Overall Accuracy (%): {accuracy * 100:.2f}%")
 
 print(f"Brier Score: {brier:.4f}")
+
+#heatmap da matriz de confusao
+
+sns.heatmap(
+    cm,
+    annot=True,
+    fmt="d",
+    cmap="Blues",
+    xticklabels=["Unsuccessful", "Successful"],
+    yticklabels=["Unsuccessful", "Successful"]
+)
+
+plt.xlabel("Classe predita")
+plt.ylabel("Classe real")
+plt.title("Matriz de confusão - QDA")
+plt.tight_layout()
+plt.show()
