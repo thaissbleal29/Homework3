@@ -6,7 +6,7 @@ import seaborn as sns
 from pathlib import Path
 
 from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis
-from sklearn.model_selection import GridSearchCV, StratifiedKFold
+from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.metrics import (
     confusion_matrix,
     accuracy_score,
@@ -46,11 +46,6 @@ print(yts.value_counts().sort_index())
 
 #definifão dos parâmetros
 
-qda = QuadraticDiscriminantAnalysis(store_covariance=True)
-
-#parâmetro de regularização:
-# ajuda a evitar problemas no cálculo da matriz de covariância
-
 param_grid = {
     "reg_param": [0.01, 0.05, 0.1, 0.2, 0.5, 0.8, 1.0]
 }
@@ -63,20 +58,37 @@ cv = StratifiedKFold(
     random_state=42
 )
 
-grid_search = GridSearchCV(
-    estimator=qda,
-    param_grid=param_grid,
-    scoring="accuracy",
-    cv=cv,
-    n_jobs=-1,
-    refit=True
-)
-
 print("\nTREINAMENTO:")
 
-grid_search.fit(Xtr, ytr)
+resultados = []
 
-best_qda = grid_search.best_estimator_
+for reg in param_grid["reg_param"]:
+    qda = QuadraticDiscriminantAnalysis(
+        reg_param=reg,
+        store_covariance=True
+    )
+
+    scores = cross_val_score(
+        qda,
+        Xtr,
+        ytr,
+        scoring="accuracy",
+        cv=cv,
+        n_jobs=-1
+    )
+
+    resultados.append(scores.mean())
+
+best_reg = param_grid["reg_param"][np.argmax(resultados)]
+
+qda = QuadraticDiscriminantAnalysis(
+    reg_param=best_reg,
+    store_covariance=True
+)
+
+qda.fit(Xtr, ytr)
+
+best_qda = qda
 
 print("\nPARAMETROS ESTIMADOS:")
 
