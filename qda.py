@@ -11,7 +11,8 @@ from sklearn.metrics import (
     confusion_matrix,
     accuracy_score,
     classification_report,
-    brier_score_loss
+    brier_score_loss,
+     log_loss
 )
 
 
@@ -105,8 +106,9 @@ for k, classe in enumerate(best_qda.classes_):
 #probabilidades previstas para a classe Successful (1)
 y_prob = best_qda.predict_proba(Xts)[:, 1]
 
-#calculo do brier scre
+#calculo do brier scre e log loss
 brier = brier_score_loss(yts, y_prob)
+loss = log_loss(yts, best_qda.predict_proba(Xts))
 
 #predicoes no conjunto de TESTE!
 
@@ -134,6 +136,7 @@ print(f"Overall Accuracy: {accuracy:.4f}")
 print(f"Overall Accuracy (%): {accuracy * 100:.2f}%")
 
 print(f"Brier Score: {brier:.4f}")
+print(f"Log Loss: {loss:.4f}")
 
 #heatmap da matriz de confusao
 
